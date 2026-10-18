@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Referencia completa de comandos de OpenClaw</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <style>
+    .cmd-nav { display: flex; justify-content: space-between; margin-top: var(--space-xl); padding-top: var(--space-md); border-top: 1px solid var(--color-border); }
+    .cmd-nav a { font-weight: var(--font-weight-medium); }
+    section[id$="-detail"] { scroll-margin-top: var(--space-xl); }
+    .sub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-xs); }
+    .sub-grid li { list-style: none; padding: var(--space-xs) var(--space-sm); background: var(--color-bg-subtle); border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: var(--font-size-sm); }
+  </style>
+</head>
+<body>
+
+<nav class="breadcrumbs text-sm text-muted" style="padding:var(--space-md) var(--space-xl);">
+  <a href="../index.html">Inicio</a> &rsaquo; Referencia completa de comandos
+</nav>
+
+<main class="max-w-content mx-auto" style="padding:0 var(--space-xl) var(--space-2xl);">
+
+  <h1>Referencia completa de comandos de OpenClaw</h1>
+  <p>Tabla con los ~55 comandos disponibles en OpenClaw 2026.6.11. Haga clic en <em>Ver detalle</em> para ver sintaxis, subcomandos y ejemplos de cada uno.</p>
+
+  <table>
+    <thead>
+      <tr><th>Comando</th><th>Descripción breve</th><th>Detalle</th></tr>
+    </thead>
+    <tbody>
+      <tr id="acp"><td>acp *</td><td>Run and manage ACP‑backed coding agents</td><td><a href="#acp-detail">Ver</a></td></tr>
+      <tr id="agent"><td>agent</td><td>Run one agent turn via the Gateway</td><td><a href="#agent-detail">Ver</a></td></tr>
+      <tr id="agents"><td>agents *</td><td>Manage isolated agents (workspaces, auth, routing)</td><td><a href="#agents-detail">Ver</a></td></tr>
+      <tr id="approvals"><td>approvals *</td><td>Manage exec approvals (gateway or node host)</td><td><a href="#approvals-detail">Ver</a></td></tr>
+      <tr id="backup"><td>backup *</td><td>Create and verify local backup archives for OpenClaw state</td><td><a href="#backup-detail">Ver</a></td></tr>
+      <tr id="capability"><td>capability *</td><td>Run provider capability commands (fallback alias: infer)</td><td><a href="#capability-detail">Ver</a></td></tr>
+      <tr id="channels"><td>channels *</td><td>Add, remove, login, and inspect messaging channels</td><td><a href="#channels-detail">Ver</a></td></tr>
+      <tr id="chat"><td>chat</td><td>Open a local terminal UI (alias for tui --local)</td><td><a href="#chat-detail">Ver</a></td></tr>
+      <tr id="clawbot"><td>clawbot *</td><td>Legacy clawbot command aliases</td><td><a href="#clawbot-detail">Ver</a></td></tr>
+      <tr id="commitments"><td>commitments *</td><td>List and manage inferred follow‑up commitments</td><td><a href="#commitments-detail">Ver</a></td></tr>
+      <tr id="completion"><td>completion</td><td>Generate shell completion script</td><td><a href="#completion-detail">Ver</a></td></tr>
+      <tr id="config"><td>config *</td><td>Non‑interactive config helpers (get/set/unset/file/validate)</td><td><a href="#config-detail">Ver</a></td></tr>
+      <tr id="configure"><td>configure</td><td>Interactive configuration for credentials, channels, gateway, and agent defaults</td><td><a href="#configure-detail">Ver</a></td></tr>
+      <tr id="crestodian"><td>crestodian</td><td>Open the interactive setup and repair assistant</td><td><a href="#crestodian-detail">Ver</a></td></tr>
+      <tr id="cron"><td>cron *</td><td>Schedule and inspect Gateway background jobs</td><td><a href="#cron-detail">Ver</a></td></tr>
+      <tr id="daemon"><td>daemon *</td><td>Manage the Gateway service (legacy alias)</td><td><a href="#daemon-detail">Ver</a></td></tr>
+      <tr id="dashboard"><td>dashboard</td><td>Open the Control UI with your current token</td><td><a href="#dashboard-detail">Ver</a></td></tr>
+      <tr id="devices"><td>devices *</td><td>Device pairing + token management</td><td><a href="#devices-detail">Ver</a></td></tr>
+      <tr id="directory"><td>directory *</td><td>Lookup contact and group IDs for supported chat channels</td><td><a href="#directory-detail">Ver</a></td></tr>
+      <tr id="dns"><td>dns *</td><td>DNS helpers for wide‑area discovery (Tailscale + CoreDNS)</td><td><a href="#dns-detail">Ver</a></td></tr>
+      <tr id="docs"><td>docs</td><td>Search the live OpenClaw docs</td><td><a href="#docs-detail">Ver</a></td></tr>
+      <tr id="doctor"><td>doctor</td><td>Diagnose and repair config, Gateway, plugin, and channel problems</td><td><a href="#doctor-detail">Ver</a></td></tr>
+      <tr id="exec-policy"><td>exec-policy *</td><td>Show or synchronize requested exec policy with host approvals</td><td><a href="#exec-policy-detail">Ver</a></td></tr>
+      <tr id="gateway"><td>gateway *</td><td>Run, inspect, and query the OpenClaw Gateway</td><td><a href="#gateway-detail">Ver</a></td></tr>
+      <tr id="health"><td>health</td><td>Fetch detailed health from the running Gateway</td><td><a href="#health-detail">Ver</a></td></tr>
+      <tr id="help"><td>help</td><td>Display help for command</td><td><a href="#help-detail">Ver</a></td></tr>
+      <tr id="hooks"><td>hooks *</td><td>Manage internal agent hooks</td><td><a href="#hooks-detail">Ver</a></td></tr>
+      <tr id="infer"><td>infer *</td><td>Run provider‑backed model, media, search, and embedding commands</td><td><a href="#infer-detail">Ver</a></td></tr>
+      <tr id="logs"><td>logs</td><td>Tail Gateway logs locally or via RPC</td><td><a href="#logs-detail">Ver</a></td></tr>
+      <tr id="mcp"><td>mcp *</td><td>Manage OpenClaw MCP config and channel bridge</td><td><a href="#mcp-detail">Ver</a></td></tr>
+      <tr id="memory"><td>memory *</td><td>Search, inspect, and reindex memory files</td><td><a href="#memory-detail">Ver</a></td></tr>
+      <tr id="message"><td>message *</td><td>Send, read, and manage channel messages</td><td><a href="#message-detail">Ver</a></td></tr>
+      <tr id="migrate"><td>migrate *</td><td>Import state from another agent system</td><td><a href="#migrate-detail">Ver</a></td></tr>
+      <tr id="models"><td>models *</td><td>List, scan, and set model providers</td><td><a href="#models-detail">Ver</a></td></tr>
+      <tr id="node"><td>node *</td><td>Run and manage the headless node host service</td><td><a href="#node-detail">Ver</a></td></tr>
+      <tr id="nodes"><td>nodes *</td><td>Pair nodes and run node‑host commands through the Gateway</td><td><a href="#nodes-detail">Ver</a></td></tr>
+      <tr id="onboard"><td>onboard</td><td>Interactive onboarding for gateway, workspace, and skills</td><td><a href="#onboard-detail">Ver</a></td></tr>
+      <tr id="pairing"><td>pairing *</td><td>Secure DM pairing (approve inbound requests)</td><td><a href="#pairing-detail">Ver</a></td></tr>
+      <tr id="plugins"><td>plugins *</td><td>Install, enable, disable, and inspect plugins</td><td><a href="#plugins-detail">Ver</a></td></tr>
+      <tr id="proxy"><td>proxy *</td><td>Run the OpenClaw debug proxy and inspect captured traffic</td><td><a href="#proxy-detail">Ver</a></td></tr>
+      <tr id="qr"><td>qr</td><td>Generate mobile pairing QR/setup code</td><td><a href="#qr-detail">Ver</a></td></tr>
+      <tr id="reset"><td>reset</td><td>Reset local config/state (keeps the CLI installed)</td><td><a href="#reset-detail">Ver</a></td></tr>
+      <tr id="sandbox"><td>sandbox *</td><td>Manage sandbox containers for agent isolation</td><td><a href="#sandbox-detail">Ver</a></td></tr>
+      <tr id="secrets"><td>secrets *</td><td>Audit, apply, and reload SecretRef‑backed credentials</td><td><a href="#secrets-detail">Ver</a></td></tr>
+      <tr id="security"><td>security *</td><td>Security tools and local config audits</td><td><a href="#security-detail">Ver</a></td></tr>
+      <tr id="sessions"><td>sessions *</td><td>List stored conversation sessions</td><td><a href="#sessions-detail">Ver</a></td></tr>
+      <tr id="setup"><td>setup</td><td>Initialize local config and an agent workspace</td><td><a href="#setup-detail">Ver</a></td></tr>
+      <tr id="skills"><td>skills *</td><td>List, inspect, and install agent skills</td><td><a href="skills.html">Ver</a></td></tr>
+      <tr id="status"><td>status</td><td>Show Gateway, channel, model, and recent‑session status</td><td><a href="#status-detail">Ver</a></td></tr>
+      <tr id="system"><td>system *</td><td>System events, heartbeat, and presence</td><td><a href="#system-detail">Ver</a></td></tr>
+      <tr id="tasks"><td>tasks *</td><td>Inspect durable background tasks and flows</td><td><a href="#tasks-detail">Ver</a></td></tr>
+      <tr id="terminal"><td>terminal</td><td>Open a local terminal UI (alias for tui --local)</td><td><a href="#terminal-detail">Ver</a></td></tr>
+      <tr id="transcripts"><td>transcripts *</td><td>Inspect stored transcripts</td><td><a href="#transcripts-detail">Ver</a></td></tr>
+      <tr id="tui"><td>tui</td><td>Open a terminal UI connected to the Gateway</td><td><a href="#tui-detail">Ver</a></td></tr>
+      <tr id="uninstall"><td>uninstall</td><td>Uninstall the gateway service + local data (CLI remains)</td><td><a href="#uninstall-detail">Ver</a></td></tr>
+      <tr id="update"><td>update *</td><td>Update OpenClaw and inspect update channel status</td><td><a href="#update-detail">Ver</a></td></tr>
+      <tr id="webhooks"><td>webhooks *</td><td>Webhook helpers and integrations</td><td><a href="#webhooks-detail">Ver</a></td></tr>
+    </tbody>
+  </table>
+
+  <!-- ========== DETAILED SECTIONS ========== -->
+
+  <section id="acp-detail">
+    <h2>acp *</h2>
+    <p>Ejecuta y administra agentes de codificación respaldados por ACP (Agent Communication Protocol). Permite lanzar, supervisar y coordinar agentes que usan el protocolo ACP para comunicarse.</p>
+    <pre><code>openclaw acp --help     # Lista todos los subcomandos disponibles</code></pre>
+    <nav class="cmd-nav"><span></span><span><a href="#agent-detail">agent →</a></span></nav>
+  </section>
+
+  <section id="agent-detail">
+    <h2>agent</h2>
+    <p>Ejecuta un único turno de agente a través del Gateway. Permite enviar un mensaje a un destinatario y opcionalmente entregar (<code>--deliver</code>) la respuesta generada por el agente. Ideal para automatizaciones puntuales.</p>
+    <pre><code>openclaw agent --to +15555550123 --message "Run summary" --deliver
+# Ejecuta un turno y envía la respuesta al número indicado.</code></pre>
+    <p><a href="examples.html#agent">Ver más ejemplos →</a></p>
+    <nav class="cmd-nav"><span><a href="#acp-detail">← acp</a></span><span><a href="#agents-detail">agents →</a></span></nav>
+  </section>
+
+  <section id="agents-detail">
+    <h2>agents *</h2>
+    <p>Gestiona agentes aislados: crea workspaces independientes, configura autenticación por agente y define reglas de enrutamiento. Cada agente puede tener su propio conjunto de skills, modelos y canales.</p>
+    <pre><code>openclaw agents list       # Lista los agentes configurados
+openclaw agents create     # Crea un nuevo agente aislado</code></pre>
+    <nav class="cmd-nav"><span><a href="#agent-detail">← agent</a></span><span><a href="#approvals-detail">approvals →</a></span></nav>
+  </section>
+
+  <section id="approvals-detail">
+    <h2>approvals *</h2>
+    <p>Administra las aprobaciones de ejecución (<code>exec</code>), tanto a nivel de Gateway como de nodo host. Permite revisar, aprobar o denegar solicitudes de ejecución de comandos por parte de los agentes.</p>
+    <pre><code>openclaw approvals list    # Lista solicitudes pendientes
+openclaw approvals approve  # Aprueba una solicitud</code></pre>
+    <nav class="cmd-nav"><span><a href="#agents-detail">← agents</a></span><span><a href="#backup-detail">backup →</a></span></nav>
+  </section>
+
+  <section id="backup-detail">
+    <h2>backup *</h2>
+    <p>Crea y verifica archivos de respaldo local del estado completo de OpenClaw (configuración, sesiones, skills, memoria). Útil antes de actualizaciones o migraciones.</p>
+    <p>Subcomandos:</p>
+    <ul class="sub-grid"><li>create</li><li>verify</li><li>list</li><li>restore</li></ul>
+    <pre><code>openclaw backup create     # Crea un nuevo respaldo
+openclaw backup verify     # Verifica integridad del respaldo</code></pre>
+    <p><a href="examples.html#backup">Ver más ejemplos →</a></p>
+    <nav class="cmd-nav"><span><a href="#approvals-detail">← approvals</a></span><span><a href="#capability-detail">capability →</a></span></nav>
+  </section>
+
+  <section id="capability-detail">
+    <h2>capability *  (alias: infer)</h2>
+    <p>Ejecuta comandos de capacidad del proveedor de IA: generación de texto, análisis de medios, búsqueda semántica y embeddings. El alias <code>infer</code> es intercambiable.</p>
+    <pre><code>openclaw capability --help</code></pre>
+    <nav class="cmd-nav"><span><a href="#backup-detail">← backup</a></span><span><a href="#channels-detail">channels →</a></span></nav>
+  </section>
+
+  <section id="channels-detail">
+    <h2>channels *</h2>
+    <p>Gestiona los canales de mensajería: añadir cuentas (Telegram, WhatsApp, Discord, etc.), eliminarlas, iniciar sesión y verificar el estado de conexión.</p>
+    <p>Subcomandos:</p>
+    <ul class="sub-grid"><li>add</li><li>remove</li><li>login</li><li>status</li><li>list</li></ul>
+    <pre><code>openclaw channels add       # Añade un canal con asistencia guiada
+openclaw channels status    # Estado de conexión de todos los canales</code></pre>
+    <p><a href="examples.html#channels">Ver más ejemplos →</a></p>
+    <nav class="cmd-nav"><span><a href="#capability-detail">← capability</a></span><span><a href="#chat-detail">chat →</a></span></nav>
+  </section>
+
+  <section id="chat-detail">
+    <h2>chat</h2>
+    <p>Abre una interfaz de chat en la terminal local. Es un alias directo de <code>tui --local</code>. No requiere conexión al Gateway, funciona completamente offline con el estado local.</p>
+    <pre><code>openclaw chat               # Equivale a: openclaw tui --local</code></pre>
+    <nav class="cmd-nav"><span><a href="#channels-detail">← channels</a></span><span><a href="#clawbot-detail">clawbot →</a></span></nav>
+  </section>
+
+  <section id="clawbot-detail">
+    <h2>clawbot *</h2>
+    <p>Alias heredados del sistema anterior "clawbot". Mantiene compatibilidad con scripts y flujos de trabajo antiguos. Se recomienda migrar a los comandos nativos de OpenClaw.</p>
+    <pre><code>openclaw clawbot --help</code></pre>
+    <nav class="cmd-nav"><span><a href="#chat-detail">← chat</a></span><span><a href="#commitments-detail">commitments →</a></span></nav>
+  </section>
+
+  <section id="commitments-detail">
+    <h2>commitments *</h2>
+    <p>Lista y gestiona los compromisos de seguimiento inferidos por el agente durante las conversaciones. Permite revisar tareas pendientes que el agente ha identificado.</p>
+    <pre><code>openclaw commitments list   # Lista compromisos pendientes</code></pre>
+    <nav class="cmd-nav"><span><a href="#clawbot-detail">← clawbot</a></span><span><a href="#completion-detail">completion →</a></span></nav>
+  </section>
+
+  <section id="completion-detail">
+    <h2>completion</h2>
+    <p>Genera scripts de autocompletado para shells (bash, zsh, fish, powershell). Facilita la escritura de comandos con sugerencias automáticas de subcomandos y opciones.</p>
+    <pre><code>openclaw completion bash &gt; ~/.openclaw-completion.bash</code></pre>
+    <p><a href="examples.html#completion">Ver más ejemplos →</a></p>
+    <nav class="cmd-nav"><span><a href="#commitments-detail">← commitments</a></span><span><a href="#config-detail">config →</a></span></nav>
+  </section>
+
+  <section id="config-detail">
+    <h2>config *</h2>
+    <p>Helpers de configuración no interactivos. Permite leer (<code>get</code>), escribir (<code>set</code>), eliminar (<code>unset</code>), exportar (<code>file</code>) y validar (<code>validate</code>) el archivo <code>openclaw.json</code>. Sin subcomando, inicia la configuración guiada.</p>
+    <p>Subcomandos:</p>
+    <ul class="sub-grid"><li>get</li><li>set</li><li>unset</li><li>file</li><li>validate</li></ul>
+    <pre><code>openclaw config get gateway.port
+openclaw config set skills.entries.my-skill.enabled true
+openclaw config validate</code></pre>
+    <nav class="cmd-nav"><span><a href="#completion-detail">← completion</a></span><span><a href="#configure-detail">configure →</a></span></nav>
+  </section>
+
+  <section id="configure-detail">
+    <h2>configure</h2>
+    <p>Asistente interactivo para configurar credenciales, canales de mensajería, Gateway y valores predeterminados de agentes. Guía al usuario paso a paso.</p>
+    <pre><code>openclaw configure          # Inicia el asistente interactivo</code></pre>
+    <p><a href="examples.html#configure">Ver más ejemplos →</a></p>
+    <nav class="cmd-nav"><span><a href="#config-detail">← config</a></span><span><a href="#crestodian-detail">crestodian →</a></span></nav>
+  </section>
+
+  <section id="crestodian-detail">
+    <h2>crestodian</h2>
+    <p>Abre el asistente interactivo de configuración y reparación. Similar a <code>configure</code> pero con enfoque en diagnosticar y corregir problemas existentes además de la configuración inicial.</p>
+    <pre><code>openclaw crestodian</code></pre>
+    <nav class="cmd-nav"><span><a href="#configure-detail">← configure</a></span><span><a href="#cron-detail">cron →</a></span></nav>
+  </section>
+
+  <section id="cron-detail">
+    <h2>cron *</h2>
+    <p>Programa e inspecciona trabajos en segundo plano del Gateway. Permite definir tareas recurrentes que se ejecutan automáticamente según una programación.</p>
+    <p>Subcomandos:</p>
+    <ul class="sub-grid"><li>add</li><li>list</li><li>remove</li><li>logs</li></ul>
+    <pre><code>openclaw cron list          # Lista trabajos programados</code></pre>
+    <nav class="cmd-nav"><span><a href="#crestodian-detail">← crestodian</a></span><span><a href="#daemon-detail">daemon →</a></span></nav>
+  </section>
+
+  <section id="daemon-detail">
+    <h2>daemon *</h2>
+    <p>Alias heredado para gestionar el servicio Gateway. Equivale a <code>gateway *</code>. Se mantiene por compatibilidad con versiones anteriores.</p>
+    <pre><code>openclaw daemon start       # Equivale a: openclaw gateway run</code></pre>
+    <nav class="cmd-nav"><span><a href="#cron-detail">← cron</a></span><span><a href="#dashboard-detail">dashboard →</a></span></nav>
+  </section>
+
+  <section id="dashboard-detail">
+    <h2>dashboard</h2>
+    <p>Abre la interfaz de control (Control UI) en el navegador con el token de acceso actual. Permite gestionar visualmente agentes, canales, skills y configuraciones.</p>
+    <pre><code>openclaw dashboard          # Abre el panel de control en el navegador</code></pre>
+    <nav class="cmd-nav"><span><a href="#daemon-detail">← daemon</a></span><span><a href="#devices-detail">devices →</a></span></nav>
+  </section>
+
+  <section id="devices-detail">
+    <h2>devices *</h2>
+    <p>Gestiona el emparejamiento de dispositivos y tokens de acceso. Permite vincular nuevos dispositivos al Gateway y administrar sus credenciales.</p>
+    <p>Subcomandos:</p>
+    <ul class="sub-grid"><li>pair</li><li>list</li><li>revoke</li></ul>
+    <pre><code>openclaw devices list       # Lista dispositivos vinculados</code></pre>
+    <p><a href="examples.html#devices">Ver más ejemplos →</a></p>
+    <nav class="cmd-nav"><span><a href="#dashboard-detail">← dashboard</a></span><span><a href="#directory-detail">directory →</a></span></nav>
+  </section>
+
+  <section id="directory-detail">
+    <h2>directory *</h2>
+    <p>Busca IDs de contactos y grupos (propios, pares, grupos) en los canales de chat soportados. Facilita encontrar destinatarios para enviar mensajes.</p>
+    <pre><code>openclaw directory lookup --channel telegram --query "@mygroup"</code></pre>
+    <nav class="cmd-nav"><span><a href="#devices-detail">← devices</a></span><span><a href="#dns-detail">dns →</a></span></nav>
+  </section>
+
+  <section id="dns-detail">
+    <h2>dns *</h2>
+    <p>Herramientas DNS para descubrimiento de área amplia. Integra Tailscale y CoreDNS para resolver nombres de nodos y servicios en redes distribuidas.</p>
+    <pre><code>openclaw dns --help</code></pre>
+    <nav class="cmd-nav"><span><a href="#directory-detail">← directory</a></span><span><a href="#docs-detail">docs →</a></span></nav>
+  </section>
+
+  <section id="docs-detail">
+    <h2>docs</h2>
+    <p>Busca en la documentación oficial de OpenClaw en línea. Permite encontrar rápidamente referencia sobre comandos, configuración y características desde la terminal.</p>
+    <pre><code>openclaw docs "skills config"    # Busca en docs.openclaw.ai</code></pre>
+    <nav class="cmd-nav"><span><a href="#dns-detail">← dns</a></span><span><a href="#doctor-detail">doctor →</a></span></nav>
+  </section>
+
+  <section id="doctor-detail">
+    <h2>doctor</h2>
+    <p>Diagnostica y repara problemas de configuración, Gateway, plugins y canales. Con <code>--fix</code> aplica correcciones automáticas. Es la primera herramienta a usar cuando algo no funciona.</p>
+    <pre><code>openclaw doctor              # Solo diagnostica, no modifica nada
+openclaw doctor --fix        # Diagnostica y aplica reparaciones automáticas</code></pre>
+    <p><a href="examples.html#doctor">Ver más ejemplos →</a></p>
+    <nav class="cmd-nav"><span><a href="#docs-detail">← docs</a></span><span><a href="#exec-policy-detail">exec-policy →</a></span></nav>
+  </section>
+
+  <section id="exec-policy-detail">
+    <h2>exec-policy *</h2>
+    <p>Muestra o sincroniza la política de ejecución solicitada con las aprobaciones del host. Controla qué comandos pueden ejecutar los agentes en el sistema.</p>
+    <pre><code>openclaw exec-policy show
+openclaw exec-policy sync</code></pre>
+    <nav class="cmd-nav"><span><a href="#doctor-detail">← doctor</a></span><span><a href="#gateway-detail">gateway →</a></span></nav>
+  </section>
+
+  <section id="gateway-detail">
+    <h2>gateway *</h2>
+    <p>Gestiona el servicio central Gateway de OpenClaw: ejecutar, detener, inspeccionar estado y consultar información. El Gateway coordina agentes, canales y tareas.</p>
+    <p>Subcomandos:</p>
+    <ul class="sub-grid"><li>run</li><li>stop</li><li>status</li><li>info</li><li>restart</li><li>logs</li></ul>
+    <pre><code>openclaw gateway run         # Inicia el Gateway
+openclaw gateway run --force # Fuerza inicio reemplazando lo que ocupe el puerto
+openclaw --dev gateway       # Gateway de desarrollo en ws://127.0.0.1:19001</code></pre>
+    <p><a href="examples.html#gateway">Ver más ejemplos →</a></p>
+    <nav class="cmd-nav"><span><a href="#exec-policy-detail">← exec-policy</a></span><span><a href="#health-detail">health →</a></span></nav>
+  </section>
+
+  <section id="health-detail">
+    <h2>health</h2>
+    <p>Obtiene información detallada de salud del Gateway en ejecución: estado de conexiones, uso de recursos, latencia y posibles advertencias.</p>
+    <pre><code>openclaw health              # Muestra el estado de salud del Gateway</code></pre>
+    <nav class="cmd-nav"><span><a href="#gateway-detail">← gateway</a></span><span><a href="#help-detail">help →</a></span></nav>
+  </section>
+
+  <section id="help-detail">
+    <h2>help</h2>
+    <p>Muestra la ayuda para cualquier comando. Equivalente a usar <code>--help</code> o <code>-h</code>.</p>
+    <pre><code>openclaw help                # Ayuda general
+openclaw help gateway        # Ayuda del comando gateway</code></pre>
+    <nav class="cmd-nav"><span><a href="#health-detail">← health</a></span><span><a href="#hooks-detail">hooks →</a></span></nav>
+  </section>
+
+  <section id="hooks-detail">
+    <h2>hooks *</h2>
+    <p>Gestiona hooks internos de agentes: puntos de extensión donde se puede inyectar lógica personalizada antes o después de ciertas acciones del agente.</p>
+    <pre><code>openclaw hooks list          # Lista hooks configurados</code></pre>
+    <nav class="cmd-nav"><span><a href="#help-detail">← help</a></span><span><a href="#infer-detail">infer →</a></span></nav>
+  </section>
+
+  <section id="infer-detail">
+    <h2>infer *  (alias: capability)</h2>
+    <p>Ejecuta comandos respaldados por el proveedor de IA: modelo, medios, búsqueda y embeddings. Es el alias principal de <code>capability</code>.</p>
+    <pre><code>openclaw infer --help        # Lista capacidades disponibles</code></pre>
+    <nav class="cmd-nav"><span><a href="#hooks-detail">← hooks</a></span><span><a href="#logs-detail">logs →</a></span></nav>
+  </section>
+
+  <section id="logs-detail">
+    <h2>logs</h2>
+    <p>Visualiza los logs del Gateway en tiempo real, ya sea localmente o a través de RPC. Equivale a un <code>tail -f</code> de los logs del servicio.</p>
+    <pre><code>openclaw logs                # Sigue los logs del Gateway</code></pre>
+    <nav class="cmd-nav"><span><a href="#infer-detail">← infer</a></span><span><a href="#mcp-detail">mcp →</a></span></nav>
+  </section>
+
+  <section id="mcp-detail">
+    <h2>mcp *</h2>
+    <p>Gestiona la configuración MCP (Model Context Protocol) y el puente de canales. Permite añadir servidores MCP que extienden las capacidades del agente con herramientas externas.</p>
+    <p>Subcomandos:</p>
+    <ul class="sub-grid"><li>add</li><li>list</li><li>remove</li><li>status</li></ul>
+    <pre><code>openclaw mcp add my-server --command "python server.py"
+openclaw mcp list</code></pre>
+    <p><a href="examples.html#mcp">Ver más ejemplos →</a></p>
+    <nav class="cmd-nav"><span><a href="#logs-detail">← logs</a></span><span><a href="#memory-detail">memory →</a></span></nav>
+  </section>
+
+  <section id="memory-detail">
+    <h2>memory *</h2>
+    <p>Busca, inspecciona y reindexa los archivos de memoria del agente. La memoria persistente permite al agente recordar información entre sesiones.</p>
+    <p>Subcomandos:</p>
+    <ul class="sub-grid"><li>search</li><li>inspect</li><li>reindex</li><li>list</li></ul>
+    <pre><code>openclaw memory search "python project"
+openclaw memory reindex</code></pre>
+    <nav class="cmd-nav"><span><a href="#mcp-detail">← mcp</a></span><span><a href="#message-detail">message →</a></span></nav>
+  </section>
+
+  <section id="message-detail">
+    <h2>message *</h2>
+    <p>Envía, lee y gestiona mensajes a través de los canales configurados. Permite comunicación bidireccional con plataformas como Telegram, WhatsApp, Discord, etc.</p>
+    <p>Subcomandos:</p>
+    <ul class="sub-grid"><li>send</li><li>read</li><li>list</li></ul>
+    <pre><code>openclaw message send --channel telegram --target @mychat --message "Hi"</code></pre>
+    <p><a href="examples.html#message">Ver más ejemplos →</a></p>
+    <nav class="cmd-nav"><span><a href="#memory-detail">← memory</a></span><span><a href="#migrate-detail">migrate →</a></span></nav>
+  </section>
+
+  <section id="migrate-detail">
+    <h2>migrate *</h2>
+    <p>Importa estado desde otro sistema de agentes (Codex CLI, Claude Code, etc.). Permite migrar configuraciones, skills y sesiones a OpenClaw.</p>
+    <p>Subcomandos:</p>
+    <ul class="sub-grid"><li>plan</li><li>codex</li><li>claude</li><li>execute</li></ul>
+    <pre><code>openclaw migrate plan codex  # Inventaría skills de Codex CLI
+openclaw migrate codex       # Copia skills de Codex CLI al workspace</code></pre>
+    <nav class="cmd-nav"><span><a href="#message-detail">← message</a></span><span><a href="#models-detail">models →</a></span></nav>
+  </section>
+
+  <section id="models-detail">
+    <h2>models *</h2>
+    <p>Lista, escanea y configura los proveedores de modelos de IA. Permite verificar la autenticación, cambiar el modelo por defecto y explorar modelos disponibles.</p>
+    <p>Subcomandos:</p>
+    <ul class="sub-grid"><li>list</li><li>scan</li><li>set</li><li>status</li></ul>
+    <pre><code>openclaw models status       # Salud de auth de modelos/proveedores
+openclaw models list         # Modelos configurados y disponibles</code></pre>
+    <p><a href="examples.html#models">Ver más ejemplos →</a></p>
+    <nav class="cmd-nav"><span><a href="#migrate-detail">← migrate</a></span><span><a href="#node-detail">node →</a></span></nav>
+  </section>
+
+  <section id="node-detail">
+    <h2>node *</h2>
+    <p>Ejecuta y gestiona el servicio de nodo host headless. Permite correr OpenClaw como un servicio en segundo plano en servidores o dispositivos sin interfaz gráfica.</p>
+    <pre><code>openclaw node run            # Inicia el nodo host</code></pre>
+    <nav class="cmd-nav"><span><a href="#models-detail">← models</a></span><span><a href="#nodes-detail">nodes →</a></span></nav>
+  </section>
+
+  <section id="nodes-detail">
+    <h2>nodes *</h2>
+    <p>Empareja nodos y ejecuta comandos de nodo host a través del Gateway. Permite coordinar múltiples máquinas como parte de la infraestructura de agentes.</p>
+    <pre><code>openclaw nodes list          # Lista nodos conectados</code></pre>
+    <nav class="cmd-nav"><span><a href="#node-detail">← node</a></span><span><a href="#onboard-detail">onboard →</a></span></nav>
+  </section>
+
+  <section id="onboard-detail">
+    <h2>onboard</h2>
+    <p>Asistente de incorporación interactivo que guía al usuario en la configuración inicial completa: Gateway local, workspace, autenticación y canales de mensajería.</p>
+    <pre><code>openclaw onboard             # Configuración guiada completa</code></pre>
+    <p><a href="examples.html#onboard">Ver más ejemplos →</a></p>
+    <nav class="cmd-nav"><span><a href="#nodes-detail">← nodes</a></span><span><a href="#pairing-detail">pairing →</a></span></nav>
+  </section>
+
+  <section id="pairing-detail">
+    <h2>pairing *</h2>
+    <p>Gestiona el emparejamiento seguro por mensaje directo (DM). Permite aprobar solicitudes entrantes de emparejamiento desde otros dispositivos o usuarios.</p>
+    <pre><code>openclaw pairing list        # Solicitudes de emparejamiento pendientes
+openclaw pairing approve      # Aprueba una solicitud</code></pre>
+    <nav class="cmd-nav"><span><a href="#onboard-detail">← onboard</a></span><span><a href="#plugins-detail">plugins →</a></span></nav>
+  </section>
+
+  <section id="plugins-detail">
+    <h2>plugins *</h2>
+    <p>Instala, habilita, deshabilita e inspecciona plugins. Los plugins extienden OpenClaw con herramientas adicionales (navegador, bases de datos, APIs externas, etc.).</p>
+    <p>Subcomandos:</p>
+    <ul class="sub-grid"><li>install</li><li>enable</li><li>disable</li><li>list</li><li>inspect</li></ul>
+    <pre><code>openclaw plugins list        # Plugins habilitados, deshabilitados e instalados
+openclaw plugins install &lt;plugin&gt;</code></pre>
+    <p><a href="examples.html#plugins">Ver más ejemplos →</a></p>
+    <nav class="cmd-nav"><span><a href="#pairing-detail">← pairing</a></span><span><a href="#proxy-detail">proxy →</a></span></nav>
+  </section>
+
+  <section id="proxy-detail">
+    <h2>proxy *</h2>
+    <p>Ejecuta el proxy de depuración de OpenClaw e inspecciona el tráfico capturado. Herramienta para desarrolladores que necesitan analizar las comunicaciones del Gateway.</p>
+    <pre><code>openclaw proxy start         # Inicia el proxy de depuración</code></pre>
+    <nav class="cmd-nav"><span><a href="#plugins-detail">← plugins</a></span><span><a href="#qr-detail">qr →</a></span></nav>
+  </section>
+
+  <section id="qr-detail">
+    <h2>qr</h2>
+    <p>Genera un código QR o código de configuración para emparejamiento móvil. Facilita la vinculación de dispositivos móviles escaneando el código.</p>
+    <pre><code>openclaw qr                  # Muestra el QR en la terminal</code></pre>
+    <nav class="cmd-nav"><span><a href="#proxy-detail">← proxy</a></span><span><a href="#reset-detail">reset →</a></span></nav>
+  </section>
+
+  <section id="reset-detail">
+    <h2>reset</h2>
+    <p>Restablece la configuración y el estado local, pero mantiene la CLI instalada. Útil para empezar desde cero sin reinstalar OpenClaw.</p>
+    <pre><code>openclaw reset               # Borra config/state local, conserva el binario</code></pre>
+    <nav class="cmd-nav"><span><a href="#qr-detail">← qr</a></span><span><a href="#sandbox-detail">sandbox →</a></span></nav>
+  </section>
+
+  <section id="sandbox-detail">
+    <h2>sandbox *</h2>
+    <p>Gestiona contenedores sandbox para aislamiento de agentes. Permite crear entornos aislados donde los agentes ejecutan código sin acceso al sistema host.</p>
+    <p>Subcomandos:</p>
+    <ul class="sub-grid"><li>create</li><li>list</li><li>exec</li><li>destroy</li></ul>
+    <pre><code>openclaw sandbox create       # Crea un nuevo contenedor aislado
+openclaw sandbox exec &lt;name&gt; -- &lt;cmd&gt;</code></pre>
+    <p><a href="examples.html#sandbox">Ver más ejemplos →</a></p>
+    <nav class="cmd-nav"><span><a href="#reset-detail">← reset</a></span><span><a href="#secrets-detail">secrets →</a></span></nav>
+  </section>
+
+  <section id="secrets-detail">
+    <h2>secrets *</h2>
+    <p>Audita, aplica y recarga credenciales respaldadas por SecretRef. Gestiona claves API, tokens y otras credenciales sensibles de forma segura.</p>
+    <p>Subcomandos:</p>
+    <ul class="sub-grid"><li>audit</li><li>apply</li><li>reload</li></ul>
+    <pre><code>openclaw secrets audit       # Revisa el estado de las credenciales</code></pre>
+    <nav class="cmd-nav"><span><a href="#sandbox-detail">← sandbox</a></span><span><a href="#security-detail">security →</a></span></nav>
+  </section>
+
+  <section id="security-detail">
+    <h2>security *</h2>
+    <p>Herramientas de seguridad y auditorías de configuración local. Analiza el archivo <code>openclaw.json</code> y el entorno en busca de configuraciones inseguras.</p>
+    <pre><code>openclaw security audit      # Auditoría de seguridad local</code></pre>
+    <nav class="cmd-nav"><span><a href="#secrets-detail">← secrets</a></span><span><a href="#sessions-detail">sessions →</a></span></nav>
+  </section>
+
+  <section id="sessions-detail">
+    <h2>sessions *</h2>
+    <p>Lista las sesiones de conversación almacenadas. Cada sesión contiene el historial completo de una conversación con el agente.</p>
+    <pre><code>openclaw sessions list       # Lista sesiones almacenadas</code></pre>
+    <nav class="cmd-nav"><span><a href="#security-detail">← security</a></span><span><a href="#setup-detail">setup →</a></span></nav>
+  </section>
+
+  <section id="setup-detail">
+    <h2>setup</h2>
+    <p>Inicializa la configuración local y un workspace de agente. Crea la estructura de directorios y archivos de configuración base necesarios para empezar a usar OpenClaw.</p>
+    <pre><code>openclaw setup               # Crea config, workspace y carpetas de sesión</code></pre>
+    <p><a href="examples.html#setup">Ver más ejemplos →</a></p>
+    <nav class="cmd-nav"><span><a href="#sessions-detail">← sessions</a></span><span><a href="#skills-detail">skills →</a></span></nav>
+  </section>
+
+  <section id="skills-detail">
+    <h2>skills *</h2>
+    <p>Lista, inspecciona e instala skills de agente. Las skills son paquetes de instrucciones que enseñan al agente a usar herramientas especializadas. <a href="skills.html">Ver página dedicada de Skills →</a></p>
+    <p>Subcomandos:</p>
+    <ul class="sub-grid"><li>list</li><li>inspect</li><li>install</li><li>update</li><li>verify</li><li>workshop</li></ul>
+    <pre><code>openclaw skills list         # Skills disponibles
+openclaw skills install @owner/my-skill</code></pre>
+    <p><a href="skills.html">Documentación completa de Skills →</a></p>
+    <p><a href="examples.html#skills-examples">Ver ejemplos →</a></p>
+    <nav class="cmd-nav"><span><a href="#setup-detail">← setup</a></span><span><a href="#status-detail">status →</a></span></nav>
+  </section>
+
+  <section id="status-detail">
+    <h2>status</h2>
+    <p>Muestra el estado general del sistema: Gateway, canales de mensajería, modelos de IA y sesiones recientes. Proporciona una vista rápida de la salud del entorno.</p>
+    <pre><code>openclaw status              # Resumen de estado del sistema</code></pre>
+    <p><a href="examples.html#status">Ver más ejemplos →</a></p>
+    <nav class="cmd-nav"><span><a href="#skills-detail">← skills</a></span><span><a href="#system-detail">system →</a></span></nav>
+  </section>
+
+  <section id="system-detail">
+    <h2>system *</h2>
+    <p>Gestiona eventos del sistema, heartbeat y presencia. Permite monitorear la actividad del sistema y la disponibilidad de componentes.</p>
+    <pre><code>openclaw system events       # Eventos recientes del sistema</code></pre>
+    <nav class="cmd-nav"><span><a href="#status-detail">← status</a></span><span><a href="#tasks-detail">tasks →</a></span></nav>
+  </section>
+
+  <section id="tasks-detail">
+    <h2>tasks *</h2>
+    <p>Inspecciona tareas duraderas en segundo plano y flujos de trabajo. Permite ver el progreso de tareas largas que el agente está ejecutando.</p>
+    <pre><code>openclaw tasks list          # Tareas en ejecución o pendientes</code></pre>
+    <nav class="cmd-nav"><span><a href="#system-detail">← system</a></span><span><a href="#terminal-detail">terminal →</a></span></nav>
+  </section>
+
+  <section id="terminal-detail">
+    <h2>terminal</h2>
+    <p>Abre una interfaz de terminal local. Es un alias directo de <code>tui --local</code>. Funciona sin necesidad de Gateway.</p>
+    <pre><code>openclaw terminal            # Equivale a: openclaw tui --local</code></pre>
+    <nav class="cmd-nav"><span><a href="#tasks-detail">← tasks</a></span><span><a href="#transcripts-detail">transcripts →</a></span></nav>
+  </section>
+
+  <section id="transcripts-detail">
+    <h2>transcripts *</h2>
+    <p>Inspecciona las transcripciones almacenadas de conversaciones con agentes. Permite revisar el historial completo de interacciones.</p>
+    <pre><code>openclaw transcripts list    # Transcripciones disponibles</code></pre>
+    <nav class="cmd-nav"><span><a href="#terminal-detail">← terminal</a></span><span><a href="#tui-detail">tui →</a></span></nav>
+  </section>
+
+  <section id="tui-detail">
+    <h2>tui</h2>
+    <p>Abre una interfaz de usuario de terminal (TUI) conectada al Gateway. Permite interactuar con agentes y canales desde una interfaz rica en la terminal. Usa <code>--local</code> para modo sin Gateway.</p>
+    <pre><code>openclaw tui                 # TUI conectada al Gateway
+openclaw tui --local         # TUI local sin Gateway</code></pre>
+    <nav class="cmd-nav"><span><a href="#transcripts-detail">← transcripts</a></span><span><a href="#uninstall-detail">uninstall →</a></span></nav>
+  </section>
+
+  <section id="uninstall-detail">
+    <h2>uninstall</h2>
+    <p>Desinstala el servicio Gateway y los datos locales, pero conserva la CLI instalada. Permite limpiar el sistema manteniendo el binario para futuras instalaciones.</p>
+    <pre><code>openclaw uninstall           # Elimina Gateway + datos, CLI permanece</code></pre>
+    <nav class="cmd-nav"><span><a href="#tui-detail">← tui</a></span><span><a href="#update-detail">update →</a></span></nav>
+  </section>
+
+  <section id="update-detail">
+    <h2>update *</h2>
+    <p>Actualiza OpenClaw e inspecciona el estado del canal de actualizaciones. Permite verificar si hay nuevas versiones y aplicarlas.</p>
+    <p>Subcomandos:</p>
+    <ul class="sub-grid"><li>check</li><li>apply</li><li>channel</li></ul>
+    <pre><code>openclaw update check        # Verifica si hay actualizaciones
+openclaw update apply        # Aplica la actualización</code></pre>
+    <p><a href="examples.html#update">Ver más ejemplos →</a></p>
+    <nav class="cmd-nav"><span><a href="#uninstall-detail">← uninstall</a></span><span><a href="#webhooks-detail">webhooks →</a></span></nav>
+  </section>
+
+  <section id="webhooks-detail">
+    <h2>webhooks *</h2>
+    <p>Helpers e integraciones de webhooks. Permite configurar endpoints HTTP que el Gateway puede llamar o recibir para integrarse con servicios externos.</p>
+    <pre><code>openclaw webhooks --help</code></pre>
+    <nav class="cmd-nav"><span><a href="#update-detail">← update</a></span><span></span></nav>
+  </section>
+
+  <p><a href="../index.html">← Volver al índice principal</a></p>
+</main>
+
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

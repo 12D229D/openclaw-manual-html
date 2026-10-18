@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejemplos de uso de OpenClaw</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+</head>
+<body>
+
+<nav class="breadcrumbs text-sm text-muted" style="padding:var(--space-md) var(--space-xl);">
+  <a href="../index.html">Inicio</a> &rsaquo; Ejemplos de uso
+</nav>
+
+<main class="max-w-content mx-auto" style="padding:0 var(--space-xl) var(--space-2xl);">
+
+  <h1>Ejemplos de uso de OpenClaw</h1>
+  <p>Ejemplos extraídos de <code>openclaw --help</code> y de la documentación oficial.</p>
+
+  <h2 id="onboard">onboard</h2>
+  <pre><code>openclaw onboard
+# Configuración guiada completa: Gateway, workspace, auth y canales.</code></pre>
+
+  <h2 id="setup">setup</h2>
+  <pre><code>openclaw setup
+# Crea la configuración base, workspace y carpetas de sesión.</code></pre>
+
+  <h2 id="configure">configure</h2>
+  <pre><code>openclaw configure
+# Cambia modelos, Gateway, canales, plugins, skills y health checks.</code></pre>
+
+  <h2 id="status">status</h2>
+  <pre><code>openclaw status
+# Verifica el estado de Gateway, canales, modelos y sesiones recientes.</code></pre>
+
+  <h2 id="doctor">doctor</h2>
+  <pre><code>openclaw doctor --fix
+# Repara problemas comunes de configuración, servicio, plugins y canales.</code></pre>
+
+  <h2 id="channels">channels</h2>
+  <pre><code>openclaw channels add
+# Añade o actualiza una cuenta de canal de chat con asistencia guiada.
+
+openclaw channels status
+# Muestra las cuentas de mensajería conectadas y su estado de login.
+
+openclaw channels login
+# Inicia sesión en un canal de mensajería.</code></pre>
+
+  <h2 id="gateway">gateway</h2>
+  <pre><code>openclaw --dev gateway
+# Ejecuta un Gateway de desarrollo (estado/config aislado) en ws://127.0.0.1:19001.
+
+openclaw gateway run --force
+# Inicia el Gateway y reemplaza cualquier cosa que ocupe su puerto.
+
+openclaw gateway stop
+# Detiene el servicio Gateway.
+
+openclaw gateway status
+# Muestra el estado actual del Gateway.</code></pre>
+
+  <h2 id="models">models</h2>
+  <pre><code>openclaw models status
+# Muestra la salud de autenticación de modelos/proveedores antes de ejecutar agentes.
+
+openclaw models list
+# Lista los modelos configurados y disponibles.
+
+openclaw models set &lt;provider&gt; &lt;model&gt;
+# Establece el modelo por defecto.</code></pre>
+
+  <h2 id="plugins">plugins</h2>
+  <pre><code>openclaw plugins list
+# Inspecciona plugins habilitados, deshabilitados e instalados.
+
+openclaw plugins install &lt;plugin&gt;
+# Instala un plugin desde el registro.
+
+openclaw plugins enable &lt;plugin&gt;
+# Habilita un plugin instalado.</code></pre>
+
+  <h2 id="agent">agent</h2>
+  <pre><code>openclaw agent --to +15555550123 --message "Run summary" --deliver
+# Ejecuta un turno de agente a través del Gateway y opcionalmente entrega la respuesta.</code></pre>
+
+  <h2 id="message">message</h2>
+  <pre><code>openclaw message send --channel telegram --target @mychat --message "Hi"
+# Envía un mensaje a través de tu bot de Telegram.</code></pre>
+
+  <h2 id="backup">backup</h2>
+  <pre><code>openclaw backup create
+# Crea un archivo de respaldo local del estado de OpenClaw.
+
+openclaw backup verify
+# Verifica la integridad de un archivo de respaldo existente.
+
+openclaw backup list
+# Lista los archivos de respaldo disponibles.</code></pre>
+
+  <h2 id="sandbox">sandbox</h2>
+  <pre><code>openclaw sandbox create
+# Crea un contenedor sandbox para aislamiento de agentes.
+
+openclaw sandbox list
+# Lista los sandboxes existentes.
+
+openclaw sandbox exec &lt;name&gt; -- &lt;command&gt;
+# Ejecuta un comando dentro de un sandbox.</code></pre>
+
+  <h2 id="update">update</h2>
+  <pre><code>openclaw update check
+# Verifica si hay una nueva versión disponible.
+
+openclaw update apply
+# Aplica la actualización disponible.</code></pre>
+
+  <h2 id="skills-examples">skills</h2>
+  <pre><code>openclaw skills list
+# Lista todas las skills disponibles (integradas, instaladas y locales).
+
+openclaw skills install @owner/my-skill
+# Instala una skill desde ClawHub en el workspace activo.
+
+openclaw skills update --all
+# Actualiza todas las skills instaladas.</code></pre>
+
+  <h2 id="mcp">mcp</h2>
+  <pre><code>openclaw mcp add &lt;name&gt; --command &lt;cmd&gt;
+# Añade un servidor MCP.
+
+openclaw mcp list
+# Lista los servidores MCP configurados.</code></pre>
+
+  <h2 id="devices">devices</h2>
+  <pre><code>openclaw devices pair
+# Empareja un nuevo dispositivo.
+
+openclaw devices list
+# Lista dispositivos emparejados.</code></pre>
+
+  <h2 id="completion">completion</h2>
+  <pre><code>openclaw completion bash &gt; ~/.openclaw-completion.bash
+# Genera script de autocompletado para Bash.
+
+openclaw completion zsh &gt; ~/.openclaw-completion.zsh
+# Genera script de autocompletado para Zsh.</code></pre>
+
+  <p><a href="../index.html">← Volver al índice principal</a></p>
+</main>
+
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

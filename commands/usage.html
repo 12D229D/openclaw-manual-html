@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uso básico de OpenClaw</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+</head>
+<body>
+
+<nav class="breadcrumbs text-sm text-muted" style="padding:var(--space-md) var(--space-xl);">
+  <a href="../index.html">Inicio</a> &rsaquo; Uso básico y opciones globales
+</nav>
+
+<main class="max-w-content mx-auto" style="padding:0 var(--space-xl) var(--space-2xl);">
+
+  <h1>Uso básico de OpenClaw</h1>
+  <p>La sintaxis general de OpenClaw es:</p>
+  <pre><code>openclaw [opciones globales] [comando] [opciones del comando]</code></pre>
+
+  <h2>Ayuda integrada</h2>
+  <pre><code>openclaw --help       # Ayuda completa con todos los comandos
+openclaw -h           # Alias corto para --help
+openclaw &lt;cmd&gt; --help  # Ayuda específica de un comando (ej: openclaw gateway --help)</code></pre>
+
+  <h2>Opciones globales</h2>
+  <p>Estas opciones pueden usarse antes de cualquier comando:</p>
+  <table>
+    <thead>
+      <tr><th>Opción</th><th>Descripción</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>--container &lt;name&gt;</code></td>
+        <td>Ejecuta la CLI dentro de un contenedor Podman/Docker con nombre <code>&lt;name&gt;</code>. Por defecto usa la variable de entorno <code>OPENCLAW_CONTAINER</code>.</td>
+      </tr>
+      <tr>
+        <td><code>--dev</code></td>
+        <td>Activa el perfil de desarrollo: estado aislado en <code>~/.openclaw-dev</code>, puerto Gateway por defecto 19001, y puertos derivados desplazados (browser/canvas).</td>
+      </tr>
+      <tr>
+        <td><code>-h, --help</code></td>
+        <td>Muestra la ayuda del comando o subcomando especificado.</td>
+      </tr>
+      <tr>
+        <td><code>--log-level &lt;level&gt;</code></td>
+        <td>Sobrescribe el nivel de log global para archivo y consola. Valores: <code>silent</code>, <code>fatal</code>, <code>error</code>, <code>warn</code>, <code>info</code>, <code>debug</code>, <code>trace</code>.</td>
+      </tr>
+      <tr>
+        <td><code>--no-color</code></td>
+        <td>Desactiva los colores ANSI en la salida de la terminal.</td>
+      </tr>
+      <tr>
+        <td><code>--profile &lt;name&gt;</code></td>
+        <td>Usa un perfil con nombre que aísla <code>OPENCLAW_STATE_DIR</code> y <code>OPENCLAW_CONFIG_PATH</code> bajo <code>~/.openclaw-&lt;name&gt;</code>.</td>
+      </tr>
+      <tr>
+        <td><code>-V, --version</code></td>
+        <td>Muestra la versión instalada de OpenClaw.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Versión</h2>
+  <pre><code>openclaw --version    # Muestra la versión (ej: 2026.6.11-e085fa1)</code></pre>
+
+  <h2>Comandos principales para empezar</h2>
+  <table>
+    <thead>
+      <tr><th>Comando</th><th>Propósito</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>openclaw onboard</code></td><td>Configuración guiada completa: Gateway, workspace, auth y canales.</td></tr>
+      <tr><td><code>openclaw setup</code></td><td>Crea la configuración base, workspace y carpetas de sesión.</td></tr>
+      <tr><td><code>openclaw configure</code></td><td>Cambia modelos, Gateway, canales, plugins, skills y health checks.</td></tr>
+      <tr><td><code>openclaw status</code></td><td>Verifica el estado de Gateway, canales, modelos y sesiones recientes.</td></tr>
+      <tr><td><code>openclaw doctor</code></td><td>Diagnostica y repara problemas de configuración, Gateway, plugins y canales.</td></tr>
+      <tr><td><code>openclaw gateway run</code></td><td>Inicia el servicio Gateway.</td></tr>
+      <tr><td><code>openclaw chat</code></td><td>Abre una interfaz de chat en la terminal (alias de <code>tui --local</code>).</td></tr>
+    </tbody>
+  </table>
+
+  <p><a href="../index.html">← Volver al índice principal</a></p>
+</main>
+
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

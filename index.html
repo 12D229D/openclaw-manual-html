@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual de OpenClaw — Comandos y Referencia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <style>
+    body { font-family: 'Outfit', sans-serif; }
+    code, pre { font-family: 'JetBrains Mono', monospace; }
+    .hero { padding: var(--space-3xl) 0 var(--space-2xl); text-align: center; }
+    .hero h1 { font-size: var(--font-size-4xl); margin-bottom: var(--space-sm); font-weight: 800; }
+    .hero .tagline { color: var(--color-text-muted); font-size: var(--font-size-lg); }
+    .search-box-container { margin: var(--space-lg) auto; max-width: 540px; text-align: center; }
+    .search-input { width: 100%; padding: 12px 18px; border-radius: var(--radius-md); border: 1px solid var(--color-border); background: var(--color-bg-elevated); color: var(--color-text); font-size: 1rem; outline: none; transition: border-color var(--transition-fast); }
+    .search-input:focus { border-color: var(--color-accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-lg); margin-top: var(--space-xl); }
+    .card { background: var(--color-bg-elevated); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-lg); transition: box-shadow var(--transition-fast), transform var(--transition-fast); }
+    .card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .card h3 { margin-bottom: var(--space-xs); font-size: 1.1rem; }
+    .card p { color: var(--color-text-muted); font-size: var(--font-size-sm); margin-bottom: 0; line-height: 1.5; }
+    .card a { font-weight: var(--font-weight-medium); color: var(--color-accent); text-decoration: none; }
+    .card a:hover { text-decoration: underline; }
+    footer { margin-top: var(--space-3xl); padding: var(--space-xl) 0; border-top: 1px solid var(--color-border); text-align: center; color: var(--color-text-muted); font-size: var(--font-size-sm); }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <h1>🐾 Manual de OpenClaw</h1>
+    <p class="tagline">OpenClaw 2026.6.11 — Todos tus chats, un solo OpenClaw.</p>
+  </header>
+
+  <main class="max-w-content mx-auto">
+    <section>
+      <h2>Introducción</h2>
+      <p>OpenClaw es una CLI unificada para gestionar agentes de IA, canales de mensajería, modelos de lenguaje, automatizaciones y tareas en background. Este manual documenta todos los comandos disponibles, sus opciones y ejemplos de uso práctico.</p>
+      <p>Fuente oficial: <a href="https://docs.openclaw.ai/cli" target="_blank" rel="noopener noreferrer">docs.openclaw.ai/cli</a></p>
+
+      <div class="search-box-container">
+        <input type="text" id="search-input" class="search-input" placeholder="Buscar en el índice y comandos..." aria-label="Buscar en el manual de OpenClaw">
+      </div>
+    </section>
+
+    <section>
+      <h2>Índice del manual</h2>
+
+      <h3 style="margin-top: 1.5rem;">Primeros pasos</h3>
+      <div class="grid">
+        <div class="card">
+          <h3><a href="commands/usage.html">Uso básico y opciones globales</a></h3>
+          <p>Sintaxis general, opciones como <code>--dev</code>, <code>--profile</code>, <code>--log-level</code> y más.</p>
+        </div>
+        <div class="card">
+          <h3><a href="commands/examples.html">Ejemplos de uso</a></h3>
+          <p>Casos prácticos: onboard, setup, doctor, gateway, mensajería y más.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 2rem;">Referencia completa</h3>
+      <div class="grid">
+        <div class="card">
+          <h3><a href="commands/reference.html">Referencia de comandos</a></h3>
+          <p>Tabla con los ~55 comandos, descripciones, subcomandos y sintaxis detallada.</p>
+        </div>
+        <div class="card">
+          <h3><a href="commands/skills.html">Skills & Extensiones</a></h3>
+          <p>Qué son las Skills, cómo crearlas, instalarlas desde ClawHub y configurarlas.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="https://docs.openclaw.ai" target="_blank" rel="noopener noreferrer">docs.openclaw.ai</a> • CLI v2026.6.11 • Codex Monorepo</p>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

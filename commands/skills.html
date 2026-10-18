@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills de OpenClaw</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+</head>
+<body>
+
+<nav class="breadcrumbs text-sm text-muted" style="padding:var(--space-md) var(--space-xl);">
+  <a href="../index.html">Inicio</a> &rsaquo; Skills de OpenClaw
+</nav>
+
+<main class="max-w-content mx-auto" style="padding:0 var(--space-xl) var(--space-2xl);">
+
+  <h1>Skills de OpenClaw</h1>
+  <p>Las <strong>Skills</strong> son paquetes de instrucciones en markdown que enseñan al agente cómo usar herramientas externas o ejecutar flujos de trabajo especializados. Cada skill vive en un directorio que contiene un archivo <code>SKILL.md</code> con front‑matter YAML y un cuerpo en markdown.</p>
+
+  <h2>Formato de <code>SKILL.md</code></h2>
+  <p>Ejemplo mínimo de una skill:</p>
+  <pre><code>---
+name: image-lab
+description: Generate or edit images via a provider‑backed image workflow
+metadata:
+  {
+    "openclaw": {
+      "requires": { "bins": ["uv"], "env": ["GEMINI_API_KEY"] },
+      "primaryEnv": "GEMINI_API_KEY",
+      "emoji": "🖼️"
+    }
+  }
+---
+
+When the user asks to generate an image, use the `image_generate` tool…</code></pre>
+  <p>Campos principales del front‑matter:</p>
+  <ul>
+    <li><code>name</code> — identificador único de la skill (usado como comando slash).</li>
+    <li><code>description</code> — texto breve que aparece en la UI y en la ayuda.</li>
+    <li><code>metadata.openclaw</code> — control de dependencias, instalación y filtros de plataforma.</li>
+    <li><code>emoji</code> (opcional) — icono mostrado en la interfaz.</li>
+    <li><code>homepage</code> (opcional) — URL del sitio web de la skill.</li>
+    <li><code>user-invocable</code> (true por defecto) — si la skill aparece como comando slash.</li>
+    <li><code>disable-model-invocation</code> — si es true, la skill no se incluye en el prompt normal.</li>
+    <li><code>command-dispatch</code> — cuando es <code>"tool"</code>, el comando slash despacha directamente a una herramienta.</li>
+    <li><code>command-tool</code> — nombre de la herramienta para dispatch directo.</li>
+  </ul>
+
+  <h2>Comandos CLI de Skills</h2>
+  <p>Referencia completa de subcomandos del comando <code>openclaw skills *</code>:</p>
+  <table>
+    <thead><tr><th>Comando</th><th>Descripción</th></tr></thead>
+    <tbody>
+      <tr><td><code>openclaw skills list</code></td><td>Lista todas las skills disponibles (integradas, instaladas y locales).</td></tr>
+      <tr><td><code>openclaw skills inspect &lt;name&gt;</code></td><td>Muestra el detalle completo de una skill.</td></tr>
+      <tr><td><code>openclaw skills install @owner/&lt;slug&gt;</code></td><td>Instala una skill desde ClawHub en el workspace activo.</td></tr>
+      <tr><td><code>openclaw skills install @owner/&lt;slug&gt; --global</code></td><td>Instala una skill para todos los agentes locales (~/.openclaw/skills).</td></tr>
+      <tr><td><code>openclaw skills install git:owner/repo@ref</code></td><td>Instala una skill desde un repositorio Git.</td></tr>
+      <tr><td><code>openclaw skills install ./path/to/skill --as my-tool</code></td><td>Instala un directorio local de skill bajo un nombre específico.</td></tr>
+      <tr><td><code>openclaw skills update --all</code></td><td>Actualiza todas las skills del workspace.</td></tr>
+      <tr><td><code>openclaw skills update @owner/&lt;slug&gt; --global</code></td><td>Actualiza una skill gestionada compartida.</td></tr>
+      <tr><td><code>openclaw skills update --all --global</code></td><td>Actualiza todas las skills gestionadas compartidas.</td></tr>
+      <tr><td><code>openclaw skills verify @owner/&lt;slug&gt;</code></td><td>Verifica el sobre de confianza y firma de una skill publicada en ClawHub.</td></tr>
+      <tr><td><code>openclaw skills verify @owner/&lt;slug&gt; --card</code></td><td>Imprime la Skill Card generada por ClawHub.</td></tr>
+      <tr><td><code>openclaw skills workshop list</code></td><td>Lista las propuestas pendientes en el Taller de Skills.</td></tr>
+      <tr><td><code>openclaw skills workshop inspect &lt;id&gt;</code></td><td>Inspecciona una propuesta específica del taller.</td></tr>
+      <tr><td><code>openclaw skills workshop apply &lt;id&gt;</code></td><td>Aplica una propuesta aprobada del taller.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Configuración y sobrescrituras</h2>
+  <p>Las skills pueden habilitarse, deshabilitarse o configurarse en <code>~/.openclaw/openclaw.json</code> bajo <code>skills.entries</code>:</p>
+  <pre><code>{
+  "skills": {
+    "entries": {
+      "image-lab": {
+        "enabled": true,
+        "apiKey": { "source": "env", "provider": "default", "id": "GEMINI_API_KEY" },
+        "env": { "GEMINI_API_KEY": "GEMINI_KEY_HERE" },
+        "config": { "endpoint": "https://example.invalid", "model": "nano-pro" }
+      },
+      "peekaboo": { "enabled": true },
+      "sag": { "enabled": false }
+    }
+  }
+}</code></pre>
+  <p>Campos disponibles por entrada:</p>
+  <ul>
+    <li><code>enabled</code> — <code>false</code> deshabilita la skill aunque esté incluida o instalada.</li>
+    <li><code>apiKey</code> — clave API en texto plano o referencia SecretRef.</li>
+    <li><code>env</code> — variables de entorno inyectadas durante la ejecución del agente.</li>
+    <li><code>config</code> — contenedor para campos de configuración personalizados por skill.</li>
+    <li><code>allowBundled</code> — lista de permitidos solo para skills integradas.</li>
+  </ul>
+
+  <h2>Seguridad</h2>
+  <blockquote>
+    Trata las Skills de terceros como <strong>código no confiable</strong>. Léelas antes de habilitarlas.
+    Prefiere ejecuciones en sandbox para entradas no confiables y herramientas riesgosas.
+  </blockquote>
+  <ul>
+    <li>Revisa <code>SKILL.md</code> antes de habilitar cualquier skill.</li>
+    <li>Ejecuta agentes que usan skills dentro de <a href="reference.html#sandbox-detail">sandboxes</a> cuando la skill requiera binarios externos.</li>
+    <li>Utiliza <code>openclaw skills verify</code> para consultar la verificación de firma provista por ClawHub.</li>
+    <li>Configura <code>security.installPolicy</code> para ejecutar una política local antes de instalar skills.</li>
+  </ul>
+
+  <h2>Documentación oficial</h2>
+  <p>Para la referencia completa, consulte <a href="https://docs.openclaw.ai/es/tools/skills" target="_blank">la guía oficial de Skills</a>.</p>
+
+  <p><a href="../index.html">← Volver al índice principal</a></p>
+</main>
+
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>
